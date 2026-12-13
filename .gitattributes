@@ -1,0 +1,12 @@
+# Metin dosyaları depoda LF olarak saklanır, Windows'ta çalışma kopyasında CRLF'e çevrilebilir
+* text=auto
+
+# Windows betikleri her zaman CRLF
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# İkili dosyalar
+*.png binary
+*.ico binary
+*.bin binary
+*.exe binary
