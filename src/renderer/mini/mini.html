@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;">
+  <title>Vela mini</title>
+  <link rel="stylesheet" href="mini.css">
+</head>
+<body>
+  <div class="mini" id="mini">
+    <div class="m-top drag">
+      <span class="m-dot" id="m-dot"></span>
+      <span class="m-st" id="m-st">Kontrol ediliyor…</span>
+      <button class="m-btn nodrag" id="m-open" title="Vela'yı aç" aria-label="Vela'yı aç"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-8 8M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button>
+      <button class="m-btn nodrag" id="m-close" title="Kapat" aria-label="Kapat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="m-row drag">
+      <div class="m-v"><i class="dn">↓</i><b id="m-rx">0</b><small id="m-rxu">kbps</small></div>
+      <div class="m-v"><i class="up">↑</i><b id="m-tx">0</b><small id="m-txu">kbps</small></div>
+      <div class="m-v ping"><b id="m-ping">–</b><small>ms</small></div>
+    </div>
+    <svg class="m-spark" id="m-spark" viewBox="0 0 240 26" preserveAspectRatio="none"><path id="m-area" class="area"/><path id="m-line" class="line"/></svg>
+  </div>
+  <script src="mini.js"></script>
+</body>
+</html>

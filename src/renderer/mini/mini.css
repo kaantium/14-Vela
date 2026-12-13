@@ -1,0 +1,31 @@
+:root { --font: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; --green: #28CD41; --orange: #FF9500; --red: #FF3B30; --gray: #8E8E93; --accent: #007AFF; }
+* { box-sizing: border-box; margin: 0; }
+html, body { background: transparent; overflow: hidden; height: 100%; font-family: var(--font); color: #1d1d1f; user-select: none; }
+.mini { position: absolute; inset: 4px; border-radius: 16px; padding: 9px 12px 0; overflow: hidden;
+  background: rgba(252, 252, 253, .86); backdrop-filter: blur(24px) saturate(1.6);
+  border: 1px solid rgba(0, 0, 0, .08); box-shadow: 0 2px 10px rgba(0, 0, 0, .12), inset 0 1px 0 rgba(255, 255, 255, .8); }
+.drag { -webkit-app-region: drag; }
+.nodrag { -webkit-app-region: no-drag; }
+.m-top { display: flex; align-items: center; gap: 7px; height: 18px; }
+.m-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gray); flex: none; box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 0%, transparent); }
+.m-dot.green { background: var(--green); box-shadow: 0 0 0 3px rgba(40, 205, 65, .18); }
+.m-dot.orange { background: var(--orange); box-shadow: 0 0 0 3px rgba(255, 149, 0, .18); }
+.m-dot.red { background: var(--red); box-shadow: 0 0 0 3px rgba(255, 59, 48, .2); animation: pulse 1.4s infinite; }
+@keyframes pulse { 50% { opacity: .45; } }
+.m-st { flex: 1; font-size: 11.5px; font-weight: 600; color: #3a3a3c; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.m-btn { width: 20px; height: 20px; border: 0; border-radius: 6px; display: grid; place-items: center; background: transparent; color: #8e8e93; cursor: default; opacity: 0; transition: opacity .15s, background .15s; }
+.mini:hover .m-btn { opacity: 1; }
+.m-btn:hover { background: rgba(118, 118, 128, .14); color: #1d1d1f; }
+.m-btn svg { width: 12px; height: 12px; }
+.m-row { display: flex; align-items: baseline; gap: 16px; margin-top: 6px; }
+.m-v { display: flex; align-items: baseline; gap: 3px; font-variant-numeric: tabular-nums; }
+.m-v i { font-style: normal; font-weight: 700; font-size: 12px; }
+.m-v i.dn { color: var(--accent); }
+.m-v i.up { color: #AF52DE; }
+.m-v b { font-size: 19px; font-weight: 650; letter-spacing: -.02em; min-width: 0; }
+.m-v small { font-size: 10.5px; color: #8e8e93; font-weight: 500; }
+.m-v.ping { margin-left: auto; }
+.m-v.ping b { font-size: 15px; min-width: 0; }
+.m-spark { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 26px; }
+.m-spark .area { fill: rgba(0, 122, 255, .12); }
+.m-spark .line { fill: none; stroke: rgba(0, 122, 255, .7); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
