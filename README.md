@@ -151,6 +151,19 @@ Ağ güvenliği denetimi yalnızca kendi modemine bağlanır, dışarıdaki adre
   <img alt="03 — Kurulum" src=".github/readme/assets/sec-kurulum-light.svg" width="100%">
 </picture>
 
+**İndir ve kur.** Hazır kurulum dosyası [**Releases**](https://github.com/kaantium/14-Vela/releases/latest) sayfasında. Node.js ya da başka bir şey gerekmez.
+
+| Dosya | Ne zaman |
+|:--|:--|
+| <kbd>Vela-Setup-<i>sürüm</i>.exe</kbd> | Önerilen. Vela'yı kurar, Başlat menüsüne ve masaüstüne ekler |
+| <kbd>Vela-<i>sürüm</i>-Portable.exe</kbd> | Kurmadan çalıştırmak için, ör. USB bellekten |
+
+1. Kurulum dosyasını indir ve çift tıkla. Sihirbaz açılır, istersen kurulum klasörünü değiştirebilirsin. Vela yönetici izni ister, çünkü ağ ayarlarını değiştirmek bunu gerektirir.
+2. **Windows bilgisayarınızı korudu** uyarısı çıkarsa **Ek bilgi → Yine de çalıştır**'a tıkla. Vela dijital olarak imzalı olmadığı için Windows SmartScreen bu uyarıyı gösterir.
+3. Kurulum bitince Vela açılır. Sonraki sürümleri kendiliğinden almak için `03.1`'e bak.
+
+**Kaynaktan çalıştırmak** isteyen geliştiriciler için:
+
 <table>
 <tr>
 <td width="33%" valign="top">
@@ -195,6 +208,12 @@ Vela yetkisiz açılırsa okuma modunda çalışır ve kenar çubuğunda **Yöne
 <br>
 
 Ayarlar'da bir güncelleme kaynağı girilir: paylaşılan bir ağ klasörü (`\\sunucu\vela`) ya da electron-builder'ın `latest.yml` dosyasını sunan bir `https://` adresi. Vela yeni sürümü bulur, indirir ve `sha512` özetini doğrular. Sonra kendini kapatıp yeni sürümü sessizce kurar.
+
+Bu repodaki sürümleri takip etmek için kaynağa şunu yaz:
+
+```text
+https://github.com/kaantium/14-Vela/releases/latest/download
+```
 
 | Kural | Neden |
 |:--|:--|
