@@ -7148,7 +7148,16 @@
   }
 
   // ============================================================ Vela içinde yönetim panelleri
-  const webIsLocal = (u) => { try { const h = new URL(u).hostname; return /^(10\.|127\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.|100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.)/.test(h) || /\.(local|lan|home)$/i.test(h) || !h.includes('.'); } catch (_) { return false; } };
+  // Yalnızca gerçek özel IP'ler, localhost ve yerel adlar Vela içinde açılır ("10.ornek.com" gibi alan adları tarayıcıya gider)
+  const webIsLocal = (u) => {
+    try {
+      const h = new URL(u).hostname.replace(/^\[|\]$/g, '').toLowerCase();
+      const v4 = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(h);
+      if (v4) { const [a, b2] = [Number(v4[1]), Number(v4[2])]; return v4.slice(1).every((x) => Number(x) <= 255) && (a === 10 || a === 127 || (a === 192 && b2 === 168) || (a === 169 && b2 === 254) || (a === 172 && b2 >= 16 && b2 <= 31) || (a === 100 && b2 >= 64 && b2 <= 127)); }
+      if (h.includes(':')) return h === '::1' || /^fe[89ab][0-9a-f]:/.test(h) || /^f[cd][0-9a-f]{2}:/.test(h);
+      return h === 'localhost' || /^[a-z0-9][a-z0-9-]{0,62}$/.test(h) || /\.local$/.test(h);
+    } catch (_) { return false; }
+  };
   function openPanel(url, o = {}) {
     let u = String(url || '').trim();
     if (!u) return;

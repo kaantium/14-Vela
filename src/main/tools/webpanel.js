@@ -3,9 +3,31 @@
 // Kendi oturum bölümü (çerezler kalıcı), yerel ağdaki cihazların kendinden imzalı sertifikaları kabul edilir.
 
 const { WebContentsView, session, Menu, clipboard, shell } = require('electron');
+const net = require('net');
 
-const PRIVATE = /^(10\.|127\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.|100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\.)|^\[?(fe80|fd|fc)|\.local$|\.lan$|\.home$|^localhost$|^[a-z0-9-]+$/i;
-const isPrivateHost = (h) => PRIVATE.test(String(h || '').replace(/^\[|\]$/g, ''));
+// Sertifika denetimi YALNIZCA gerçek özel IP adreslerinde, localhost'ta ve tek etiketli / .local yerel adlarda atlanır.
+// Adres önek kalıbıyla değil, çözümlenerek denetlenir: "10.ornek.com" gibi herkese açık alan adları özel sayılmaz.
+function isPrivateV4(h) {
+  if (net.isIPv4(h) !== true) return false;
+  const [a, b] = h.split('.').map(Number);
+  return a === 10 || a === 127 || (a === 192 && b === 168) || (a === 169 && b === 254) || (a === 172 && b >= 16 && b <= 31) || (a === 100 && b >= 64 && b <= 127);
+}
+function isPrivateV6(h) {
+  if (net.isIPv6(h) !== true) return false;
+  const x = h.toLowerCase();
+  if (x === '::1') return true;
+  const m = /^::ffff:(\d+\.\d+\.\d+\.\d+)$/.exec(x);
+  if (m) return isPrivateV4(m[1]);
+  return /^fe[89ab][0-9a-f]:/.test(x) || /^f[cd][0-9a-f]{2}:/.test(x);
+}
+function isPrivateHost(host) {
+  const h = String(host || '').trim().replace(/^\[|\]$/g, '').replace(/\.$/, '').toLowerCase();
+  if (!h) return false;
+  if (net.isIP(h)) return isPrivateV4(h) || isPrivateV6(h);
+  if (/^[\d.x]+$/.test(h)) return false; // sayısal ama geçersiz IP biçimleri (0x7f.1, 192.168.1 …)
+  if (h === 'localhost') return true;
+  return /^[a-z0-9][a-z0-9-]{0,62}$/.test(h) || /^([a-z0-9][a-z0-9-]{0,62}\.)*[a-z0-9][a-z0-9-]{0,62}\.local$/.test(h);
+}
 const okUrl = (u) => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : ''; } catch (_) { return ''; } };
 
 function create({ win, send }) {
